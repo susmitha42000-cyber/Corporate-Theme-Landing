@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Stackly Corporate Solutions helps growing businesses with strategy, digital transformation, cybersecurity, cloud operations, and hands-on consulting support."/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <title>Stackly - Corporate Solutions</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <img src="Assets/Logo.webp" alt="Stackly logo" class="brand-logo brand-logo-splash"/>
+    </div>
+    <div class="splash-ring" aria-hidden="true"></div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+    <p class="splash-label">Preparing your experience<span class="dots">...</span></p>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+
+ <header id="header">
+    <div class="header-inner">
+      <div class="logo" id="headerLogo" role="button" tabindex="0" aria-label="Go to Stackly home page">
+        <img src="./Assets/Logo.webp" alt="Stackly logo" class="brand-logo brand-logo-header"/>
+      </div>
+      <nav id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#team" class="nav-link" data-section="team">Team</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-login" id="headerLoginBtn">Login</button>
+        <button class="btn-signup" id="headerSignupBtn">Get Started</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-controls="mobileNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#home" class="nav-link" data-section="home">Home</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#services" class="nav-link" data-section="services">Services</a>
+      <a href="#team" class="nav-link" data-section="team">Team</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      <div class="mobile-actions">
+        <button class="btn-login" id="mobileLoginBtn">Login</button>
+        <button class="btn-signup" id="mobileSignupBtn">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-home" class="page active">
+
+    <section class="hero" id="section-home">
+      <div class="hero-bg">
+        <picture>
+          <source srcset="./Assets/corporate-hero-image.webp" type="image/webp"/>
+          <img src="./Assets/corporate-hero-image.webp" alt="Modern corporate headquarters exterior" class="hero-img" fetchpriority="high"/>
+        </picture>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to Stackly</p>
+        <h1 class="hero-title">Transforming <em>Business</em><br/>Through Innovation</h1>
+        <p class="hero-sub">We deliver cutting-edge corporate solutions that drive growth, efficiency, and lasting impact for enterprises worldwide.</p>
+        <div class="hero-cta">
+          <button class="btn-primary hero-btn" data-scroll="services">Explore Solutions</button>
+          <a href="404.html" class="btn-ghost hero-btn">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Clients</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Years</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Satisfaction</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="section-about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrap">
+            <picture>
+              <source srcset="Assets/Corporate-about-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-about-img.webp" alt="Stackly team collaborating in a strategy workshop" class="about-img" loading="lazy" decoding="async"/>
+            </picture>
+            <div class="about-badge">
+              <span class="badge-num">12+</span>
+              <span class="badge-txt">Years of Excellence</span>
+            </div>
+          </div>
+          <div class="about-content">
+            <p class="section-eyebrow">About Stackly</p>
+            <h2 class="section-title">We Build the Backbone of Modern Corporations</h2>
+            <p class="about-desc">Stackly Corporate Solutions was founded with a singular vision - to empower businesses with tools, strategies, and expertise that make them unstoppable. From digital transformation to enterprise consulting, we stand beside our clients at every stage.</p>
+            <p class="about-desc">Headquartered in Bangalore, Karnataka, our team of specialists brings global perspective with local insight.</p>
+            <div class="about-features">
+              <div class="feature-item"><i class="fa fa-check-circle"></i> Strategic Consulting</div>
+              <div class="feature-item"><i class="fa fa-check-circle"></i> Digital Transformation</div>
+              <div class="feature-item"><i class="fa fa-check-circle"></i> Enterprise Integration</div>
+              <div class="feature-item"><i class="fa fa-check-circle"></i> 24/7 Support</div>
+            </div>
+            <button class="btn-primary" data-scroll="team">Our Story</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="section-services">
+      <div class="container">
+        <div class="section-header center">
+          <p class="section-eyebrow">What We Offer</p>
+          <h2 class="section-title">Corporate Solutions Tailored<br/>for Your Success</h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card" id="service-business-strategy">
+            <div class="service-icon"><i class="fa fa-chart-line"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service1-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service1-img.webp" alt="Business strategy planning session" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>Business Strategy</h3>
+            <p>Data-driven strategic planning to align your organization's goals with market opportunities.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card featured" id="service-digital-transformation">
+            <div class="service-icon"><i class="fa fa-microchip"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service2-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service2-img.webp" alt="Digital transformation dashboard and analytics" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>Digital Transformation</h3>
+            <p>End-to-end digitization services that modernize your workflows and maximize efficiency.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card" id="service-cybersecurity">
+            <div class="service-icon"><i class="fa fa-shield-alt"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service3-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service3-img.webp" alt="Cybersecurity monitoring interface" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>Cybersecurity</h3>
+            <p>Enterprise-grade security solutions that protect your data, systems, and reputation.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card" id="service-hr-solutions">
+            <div class="service-icon"><i class="fa fa-users-cog"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service4-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service4-img.webp" alt="Human resources planning and collaboration" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>HR Solutions</h3>
+            <p>Comprehensive human resource management to build and retain top-tier talent.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card" id="service-cloud-solutions">
+            <div class="service-icon"><i class="fa fa-cloud"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service5-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service5-img.webp" alt="Cloud solutions infrastructure concept" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>Cloud Solutions</h3>
+            <p>Scalable cloud infrastructure and migration services for future-ready operations.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card" id="service-management-consulting">
+            <div class="service-icon"><i class="fa fa-handshake"></i></div>
+            <picture>
+              <source srcset="Assets/Corporate-service6-img.webp" type="image/webp"/>
+              <img src="Assets/Corporate-service6-img.webp" alt="Executive consulting meeting" class="service-img" loading="lazy" decoding="async"/>
+            </picture>
+            <h3>Management Consulting</h3>
+            <p>Expert advisory services that help leadership teams make confident, informed decisions.</p>
+            <a href="404.html" class="btn-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="services-cta">
+          <a href="404.html" class="btn-primary">View All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-band">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric"><span class="metric-num">500<span>+</span></span><span class="metric-label">Global Clients</span></div>
+          <div class="metric"><span class="metric-num">98<span>%</span></span><span class="metric-label">Client Retention</span></div>
+          <div class="metric"><span class="metric-num">120<span>+</span></span><span class="metric-label">Expert Staff</span></div>
+          <div class="metric"><span class="metric-num">12<span>+</span></span><span class="metric-label">Years in Business</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section" id="section-team">
+      <div class="container">
+        <div class="section-header center">
+          <p class="section-eyebrow">Our People</p>
+          <h2 class="section-title">The Minds Behind<br/>Stackly's Excellence</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <picture>
+                <source srcset="Assets/Corporate-team1-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-team1-img.webp" alt="Portrait of Arjun Rathod, Chief Executive Officer" class="team-img" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <h4>Arjun Rathod</h4>
+            <p class="team-role">Chief Executive Officer</p>
+            <div class="team-socials">
+              <a href="404.html" aria-label="Contact Arjun Rathod via LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="404.html" aria-label="Contact Arjun Rathod via X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <picture>
+                <source srcset="Assets/Corporate-team2-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-team2-img.webp" alt="Portrait of Priya Nair, Chief Technology Officer" class="team-img" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <h4>Priya Nair</h4>
+            <p class="team-role">Chief Technology Officer</p>
+            <div class="team-socials">
+              <a href="404.html" aria-label="Contact Priya Nair via LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="404.html" aria-label="Contact Priya Nair via X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <picture>
+                <source srcset="Assets/Corporate-team3-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-team3-img.webp" alt="Portrait of Karthik Menon, Chief Financial Officer" class="team-img" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <h4>Karthik Menon</h4>
+            <p class="team-role">Chief Financial Officer</p>
+            <div class="team-socials">
+              <a href="404.html" aria-label="Contact Karthik Menon via LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="404.html" aria-label="Contact Karthik Menon via X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <picture>
+                <source srcset="Assets/Corporate-team4-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-team4-img.webp" alt="Portrait of Divya Krishnan, Chief Operating Officer" class="team-img" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <h4>Divya Krishnan</h4>
+            <p class="team-role">Chief Operating Officer</p>
+            <div class="team-socials">
+              <a href="404.html" aria-label="Contact Divya Krishnan via LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="404.html" aria-label="Contact Divya Krishnan via X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-cta">
+          <a href="404.html" class="btn-primary">Meet Full Team</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header center">
+          <p class="section-eyebrow">Client Voices</p>
+          <h2 class="section-title">What Our Clients Say</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+            <p>"Stackly transformed our entire IT infrastructure within months. The results exceeded every expectation we had going in."</p>
+            <div class="testimonial-author">
+              <picture>
+                <source srcset="Assets/Corporate-client1-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-client1-img.webp" alt="Portrait of client Rahul Sharma" loading="lazy" decoding="async"/>
+              </picture>
+              <div><strong>Rahul Sharma</strong><span>MD, TechVision India</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card featured">
+            <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+            <p>"Their consulting team identified inefficiencies we didn't even know existed. Revenue grew 40% in the first year alone."</p>
+            <div class="testimonial-author">
+              <picture>
+                <source srcset="Assets/Corporate-client2-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-client2-img.webp" alt="Portrait of client Ananya Iyer" loading="lazy" decoding="async"/>
+              </picture>
+              <div><strong>Ananya Iyer</strong><span>CEO, Meridian Corp</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+            <p>"Professional, responsive, and genuinely invested in our success. Stackly is the partner every business deserves."</p>
+            <div class="testimonial-author">
+              <picture>
+                <source srcset="Assets/Corporate-client3-img.webp" type="image/webp"/>
+                <img src="Assets/Corporate-client3-img.webp" alt="Portrait of client Vikram Patel" loading="lazy" decoding="async"/>
+              </picture>
+              <div><strong>Vikram Patel</strong><span>Director, Nexus Enterprises</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="section-contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="section-eyebrow">Get in Touch</p>
+            <h2 class="section-title">Let's Start a<br/>Conversation</h2>
+            <p class="contact-desc">Ready to transform your business? Our team of experts is here to help you chart the path forward.</p>
+            <div class="contact-details">
+              <div class="contact-item"><i class="fa fa-map-marker-alt"></i><span>Begur Road, Bangalore, India</span></div>
+              <div class="contact-item"><i class="fa fa-phone"></i><span>+91 98765 43210</span></div>
+              <div class="contact-item"><i class="fa fa-envelope"></i><span>info@stackly.com</span></div>
+            </div>
+          </div>
+          <div class="contact-form-wrap">
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div class="form-group"><label for="contactName">Full Name</label><input id="contactName" name="contactName" type="text" placeholder="Your name" minlength="2" autocomplete="name" required/></div>
+                <div class="form-group"><label for="contactEmail">Email</label><input id="contactEmail" name="contactEmail" type="email" placeholder="your@email.com" autocomplete="email" required/></div>
+              </div>
+              <div class="form-group"><label for="contactSubject">Subject</label><input id="contactSubject" name="contactSubject" type="text" placeholder="How can we help?" minlength="3" required/></div>
+              <div class="form-group"><label for="contactMessage">Message</label><textarea id="contactMessage" name="contactMessage" rows="5" placeholder="Tell us about your project..." minlength="20" required></textarea></div>
+              <button type="submit" id="contactSubmit" class="btn-primary full-w">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="page-404" class="page">
+    <div class="not-found-wrap">
+      <div class="nf-content">
+        <div class="nf-code">404</div>
+        <div class="nf-line"></div>
+        <h2>Page Not Found</h2>
+        <p>That link doesn't exist here. It may have been moved, renamed, or is temporarily unavailable.</p>
+        <div class="nf-btn-group">
+          <button class="btn-ghost nf-back-btn" id="goBackBtn"><i class="fa fa-arrow-left"></i> Go Back</button>
+          <button class="btn-primary" id="backHomeBtn"><i class="fa fa-house"></i> Back to Home</button>
+        </div>
+      </div>
+      <div class="nf-visual">
+        <picture>
+          <source srcset="Assets/Corporate-404-page-img.webp" type="image/webp"/>
+          <img src="Assets/Corporate-404-page-img.webp" alt="Illustration for a missing page" loading="lazy" decoding="async"/>
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-login" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <picture>
+          <source srcset="Assets/Corporate-login-img.webp" type="image/webp"/>
+          <img src="Assets/Corporate-login-img.webp" alt="Stackly office workspace" loading="lazy" decoding="async"/>
+        </picture>
+        <div class="auth-visual-overlay">
+          <div class="auth-logo">
+            <img src="Assets/Logo.webp" alt="Stackly logo" class="brand-logo brand-logo-auth"/>
+          </div>
+          <p class="auth-tagline">"Empowering businesses to reach their fullest potential through strategy and innovation."</p>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <h2>Welcome Back</h2>
+          <p class="auth-sub">Sign in to your Stackly account</p>
+          <div class="role-tabs">
+            <button class="role-tab active" data-role="user" id="loginUserTab"><i class="fa fa-user"></i> User</button>
+            <button class="role-tab" data-role="admin" id="loginAdminTab"><i class="fa fa-user-shield"></i> Admin</button>
+          </div>
+          <form id="loginForm" class="auth-form">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" placeholder="you@example.com" id="loginEmail" autocomplete="email" required/>
+            </div>
+            <div class="form-group">
+              <label for="loginPass">Password</label>
+              <div class="input-wrap">
+                <input type="password" placeholder="Your password" id="loginPass" autocomplete="current-password" minlength="8" required/>
+                <button type="button" class="eye-btn" onclick="togglePass('loginPass',this)" aria-label="Show or hide password"><i class="fa fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-check">
+              <label><input type="checkbox"/> Remember me</label>
+              <a href="#contact" data-scroll="contact" class="forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-primary full-w" id="loginSubmit">Sign In</button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" id="goSignup">Create one</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-signup" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <picture>
+          <source srcset="Assets/Corporate-signup-page-img.webp" type="image/webp"/>
+          <img src="Assets/Corporate-signup-page-img.webp" alt="Team preparing a corporate growth plan" loading="lazy" decoding="async"/>
+        </picture>
+        <div class="auth-visual-overlay">
+          <div class="auth-logo">
+            <img src="Assets/Logo.webp" alt="Stackly logo" class="brand-logo brand-logo-auth"/>
+          </div>
+          <p class="auth-tagline">"Join hundreds of businesses that trust Stackly to power their corporate journey."</p>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <h2>Create Account</h2>
+          <p class="auth-sub">Join Stackly Corporate Solutions</p>
+          <div class="role-tabs">
+            <button class="role-tab active" data-role="user" id="signupUserTab"><i class="fa fa-user"></i> User</button>
+            <button class="role-tab" data-role="admin" id="signupAdminTab"><i class="fa fa-user-shield"></i> Admin</button>
+          </div>
+          <form id="signupForm" class="auth-form">
+            <div class="form-row">
+              <div class="form-group"><label for="signupFirstName">First Name</label><input id="signupFirstName" name="signupFirstName" type="text" placeholder="Enter First Name" autocomplete="given-name" minlength="2" required/></div>
+              <div class="form-group"><label for="signupLastName">Last Name</label><input id="signupLastName" name="signupLastName" type="text" placeholder="Enter Last Name" autocomplete="family-name" minlength="2" required/></div>
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <input type="email" placeholder="you@example.com" id="signupEmail" autocomplete="email" required/>
+            </div>
+            <div class="form-group">
+              <label for="signupPass">Password</label>
+              <div class="input-wrap">
+                <input type="password" placeholder="Create a password" id="signupPass" autocomplete="new-password" minlength="8" required/>
+                <button type="button" class="eye-btn" onclick="togglePass('signupPass',this)" aria-label="Show or hide password"><i class="fa fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupCompany">Company Name</label>
+              <input id="signupCompany" name="signupCompany" type="text" placeholder="Your company" autocomplete="organization" minlength="2" required/>
+            </div>
+            <div class="form-check">
+              <label><input id="signupTerms" type="checkbox" required/> I agree to the <a href="#contact" data-scroll="contact">Terms & Conditions</a></label>
+            </div>
+            <button type="submit" class="btn-primary full-w" id="signupSubmit">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" id="goLogin">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="mainFooter">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo" id="footerLogo">
+          <img src="Assets/Logo.webp" alt="Stackly logo" class="brand-logo brand-logo-footer"/>
+        </div>
+        <p class="footer-desc">Empowering enterprises with innovative corporate solutions since 2013. Headquartered at Bangalore Branch.</p>
+        <div class="footer-address">
+          <i class="fa fa-map-marker-alt"></i>
+          <span>Begur Road, Bangalore, India</span>
+        </div>
+        <div class="footer-socials">
+          <a href="404.html" class="social-icon" aria-label="Contact Stackly on Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="404.html" class="social-icon" aria-label="Contact Stackly on X"><i class="fab fa-x-twitter"></i></a>
+          <a href="404.html" class="social-icon" aria-label="Contact Stackly on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="404.html" class="social-icon" aria-label="Contact Stackly on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="404.html" class="social-icon" aria-label="Contact Stackly on YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" data-scroll="home">Home</a></li>
+          <li><a href="#about" data-scroll="about">About</a></li>
+          <li><a href="#services" data-scroll="services">Services</a></li>
+          <li><a href="#team" data-scroll="team">Team</a></li>
+          <li><a href="#contact" data-scroll="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#service-business-strategy" data-scroll="service-business-strategy">Business Strategy</a></li>
+          <li><a href="#service-digital-transformation" data-scroll="service-digital-transformation">Digital Transformation</a></li>
+          <li><a href="#service-cybersecurity" data-scroll="service-cybersecurity">Cybersecurity</a></li>
+          <li><a href="#service-hr-solutions" data-scroll="service-hr-solutions">HR Solutions</a></li>
+          <li><a href="#service-cloud-solutions" data-scroll="service-cloud-solutions">Cloud Solutions</a></li>
+          <li><a href="#service-management-consulting" data-scroll="service-management-consulting">Management Consulting</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="404.html">Careers</a></li>
+          <li><a href="404.html">Press</a></li>
+          <li><a href="404.html">Privacy Policy</a></li>
+          <li><a href="404.html">Terms of Service</a></li>
+          <li><a href="404.html">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Stackly Corporate. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
