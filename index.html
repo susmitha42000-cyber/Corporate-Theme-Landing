@@ -407,8 +407,9 @@
             </div>
             <div class="form-check">
               <label><input type="checkbox"/> Remember me</label>
-              <a href="#contact" data-scroll="contact" class="forgot-link">Forgot password?</a>
+              <a href="404.html" class="forgot-link">Forgot password?</a>
             </div>
+            <p id="loginFeedback" class="auth-feedback" role="alert" aria-live="assertive" hidden></p>
             <button type="submit" class="btn-primary full-w" id="loginSubmit">Sign In</button>
           </form>
           <p class="auth-switch">Don't have an account? <a href="#" id="goSignup">Create one</a></p>
@@ -441,8 +442,8 @@
           </div>
           <form id="signupForm" class="auth-form">
             <div class="form-row">
-              <div class="form-group"><label for="signupFirstName">First Name</label><input id="signupFirstName" name="signupFirstName" type="text" placeholder="Enter First Name" autocomplete="given-name" minlength="2" required/></div>
-              <div class="form-group"><label for="signupLastName">Last Name</label><input id="signupLastName" name="signupLastName" type="text" placeholder="Enter Last Name" autocomplete="family-name" minlength="2" required/></div>
+              <div class="form-group"><label for="signupFirstName">First Name</label><input id="signupFirstName" name="signupFirstName" type="text" placeholder="Enter First Name" autocomplete="given-name" minlength="2" pattern="[A-Za-z][A-Za-z\s'-]*" title="Use letters only. Spaces, apostrophes, and hyphens are allowed." required/></div>
+              <div class="form-group"><label for="signupLastName">Last Name</label><input id="signupLastName" name="signupLastName" type="text" placeholder="Enter Last Name" autocomplete="family-name" minlength="2" pattern="[A-Za-z][A-Za-z\s'-]*" title="Use letters only. Spaces, apostrophes, and hyphens are allowed." required/></div>
             </div>
             <div class="form-group">
               <label for="signupEmail">Email Address</label>
@@ -460,7 +461,7 @@
               <input id="signupCompany" name="signupCompany" type="text" placeholder="Your company" autocomplete="organization" minlength="2" required/>
             </div>
             <div class="form-check">
-              <label><input id="signupTerms" type="checkbox" required/> I agree to the <a href="#contact" data-scroll="contact">Terms & Conditions</a></label>
+              <label><input id="signupTerms" type="checkbox" required/> I agree to the <a href="404.html">Terms & Conditions</a></label>
             </div>
             <button type="submit" class="btn-primary full-w" id="signupSubmit">Create Account</button>
           </form>

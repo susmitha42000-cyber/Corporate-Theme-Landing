@@ -4,6 +4,17 @@ const state = {
   signupRole: "user",
 };
 
+const LOGIN_CREDENTIALS = {
+  user: {
+    email: "user@stackly.com",
+    password: "Stackly123",
+  },
+  admin: {
+    email: "admin@stackly.com",
+    password: "AdminStackly123",
+  },
+};
+
 const PAGES = ["home", "404", "login", "signup"];
 
 window.addEventListener("load", () => {
@@ -44,12 +55,229 @@ function initAll() {
   initNav();
   initHamburger();
   initHamburgerContrast();
+  initTouchHoverStates();
   initHeaderButtons();
   initAuthForms();
   initContactForm();
   initAuthRoleTabs();
   init404Buttons();
   initScrollButtons();
+}
+
+function initTouchHoverStates() {
+  // ── Detection helpers ──────────────────────────────────────────────────────
+  const touchQuery = window.matchMedia("(hover: none), (pointer: coarse)");
+  const mobileWidthQuery = window.matchMedia("(max-width: 900px)");
+  const cardSelectors = [
+    ".service-card",
+    ".team-card",
+    ".testimonial-card",
+    ".about-image-wrap",
+    ".feature-item",
+    ".stat",
+    ".metric",
+    ".contact-form-wrap",
+    ".auth-form-wrap",
+    ".role-tabs",
+    ".footer-address",
+  ];
+  const hoverableSelectors = [
+    ".logo",
+    ".nav-link",
+    ".btn-login",
+    ".btn-primary",
+    ".btn-signup",
+    ".btn-ghost",
+    ".hamburger",
+    ".btn-link",
+    ".team-socials a",
+    ".eye-btn",
+    ".forgot-link",
+    ".auth-switch a",
+    ".social-icon",
+    ".footer-links a",
+    ...cardSelectors,
+  ];
+  const cardSelector = cardSelectors.join(", ");
+  const allHoverableSelector = hoverableSelectors.join(", ");
+  const nativeInteractiveSelector = [
+    "a[href]",
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "[role='button']",
+    "[tabindex]:not([tabindex='-1'])",
+  ].join(", ");
+
+  const isTouchCapable = () =>
+    touchQuery.matches ||
+    ("ontouchstart" in window) ||
+    (navigator.maxTouchPoints > 0);
+
+  const isMobileView = () => mobileWidthQuery.matches;
+
+  // ── Selectors ──────────────────────────────────────────────────────────────
+  // Cards: larger interactive blocks that get the persistent lift/glow effect
+  // ── Timer management ───────────────────────────────────────────────────────
+  // WeakMap keeps timers per element without memory leaks
+  const autoResetTimers = new WeakMap();
+
+  const clearTimer = (el) => {
+    if (autoResetTimers.has(el)) {
+      clearTimeout(autoResetTimers.get(el));
+      autoResetTimers.delete(el);
+    }
+  };
+
+  const primeTouchHoverTargets = () => {
+    document.querySelectorAll(cardSelector).forEach((el) => {
+      if (!el.hasAttribute("data-touch-hover-card")) {
+        el.setAttribute("data-touch-hover-card", "true");
+      }
+    });
+  };
+
+  // ── Core helpers ───────────────────────────────────────────────────────────
+  const clearAllTouchHovers = (except = null) => {
+    document.querySelectorAll(".touch-hover").forEach((el) => {
+      if (el !== except) {
+        el.classList.remove("touch-hover");
+        clearTimer(el);
+      }
+    });
+  };
+
+  const resolveHoverable = (target) => {
+    if (!(target instanceof Element)) return null;
+    const nativeInteractive = target.closest(nativeInteractiveSelector);
+    if (nativeInteractive && nativeInteractive.matches(allHoverableSelector)) {
+      return nativeInteractive;
+    }
+
+    return target.closest(cardSelector) || target.closest(allHoverableSelector);
+  };
+
+  const isCard = (el) => el?.matches(cardSelector) ?? false;
+
+  const resolveRelatedHoverable = (current, relatedTarget) => {
+    if (!(relatedTarget instanceof Element)) return null;
+    const relatedHoverable = resolveHoverable(relatedTarget);
+    if (!relatedHoverable || !current) return relatedHoverable;
+
+    if (current.contains(relatedHoverable) || relatedHoverable.contains(current)) {
+      return current;
+    }
+
+    return relatedHoverable;
+  };
+
+  const applyTouchHoverEffect = (target) => {
+    const hoverable = resolveHoverable(target);
+
+    if (!hoverable) {
+      clearAllTouchHovers();
+      return;
+    }
+
+    // Toggle: second tap on the same card dismisses the hover state,
+    // giving users a way to "close" the highlight on mobile.
+    if (isCard(hoverable) && hoverable.classList.contains("touch-hover")) {
+      hoverable.classList.remove("touch-hover");
+      clearTimer(hoverable);
+      return;
+    }
+
+    clearAllTouchHovers(hoverable);
+    hoverable.classList.add("touch-hover");
+
+    // Auto-clear after a delay so the state doesn't stay permanently stuck.
+    // Cards get longer (2.4 s) so users can interact with revealed content.
+    // Buttons/links clear faster (900 ms).
+    clearTimer(hoverable);
+    const delay = isCard(hoverable) ? 2400 : 900;
+    const timer = setTimeout(() => {
+      hoverable.classList.remove("touch-hover");
+      autoResetTimers.delete(hoverable);
+    }, delay);
+    autoResetTimers.set(hoverable, timer);
+  };
+
+  // ── Touch device event handling ────────────────────────────────────────────
+  // touchstart is the most reliable across iOS Safari, Android Chrome & Firefox.
+  primeTouchHoverTargets();
+
+  let lastTouchTarget = null;
+  let lastTouchTime = 0;
+
+  document.addEventListener("touchstart", (e) => {
+    if (!isTouchCapable() && !isMobileView()) return;
+    lastTouchTarget = e.touches[0]?.target ?? e.target;
+    lastTouchTime = Date.now();
+    applyTouchHoverEffect(lastTouchTarget);
+  }, { passive: true });
+
+  // pointerdown is used for devices that support it (Android Chrome, etc.)
+  // We skip if a touchstart already fired within 300 ms (same event, different API).
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    if (!isTouchCapable() && !isMobileView()) return;
+    const timeSinceTouch = Date.now() - lastTouchTime;
+    if (timeSinceTouch < 300 && e.target === lastTouchTarget) return; // deduplicate
+    applyTouchHoverEffect(e.target);
+  }, { passive: true });
+
+  // Click fallback — catches cases where the above didn't fire (some browsers)
+  // and also handles mouse-on-small-screen scenario.
+  document.addEventListener("click", (e) => {
+    if (isTouchCapable()) {
+      const timeSinceTouch = Date.now() - lastTouchTime;
+      if (timeSinceTouch < 600) return;
+    }
+    if (!isTouchCapable() && !isMobileView()) return;
+    applyTouchHoverEffect(e.target);
+  });
+
+  // ── Mouse-on-small-screen (e.g. mouse connected to a tablet or small laptop) ──
+  // Uses standard mouseover/out so hover still works with mouse pointer.
+  const applyMouseHover = (target) => {
+    if (isTouchCapable() || !isMobileView()) return;
+    const hoverable = resolveHoverable(target);
+    if (!hoverable) return;
+    clearAllTouchHovers(hoverable);
+    hoverable.classList.add("touch-hover");
+    clearTimer(hoverable); // let mouse-out handle removal, no auto-clear timer
+  };
+
+  const clearMouseHover = (target, relatedTarget) => {
+    if (isTouchCapable() || !isMobileView()) return;
+    const current = resolveHoverable(target);
+    const related = resolveRelatedHoverable(current, relatedTarget);
+    if (current && current !== related) {
+      current.classList.remove("touch-hover");
+      clearTimer(current);
+    }
+  };
+
+  document.addEventListener("mouseover", (e) => applyMouseHover(e.target));
+  document.addEventListener("mouseout",  (e) => clearMouseHover(e.target, e.relatedTarget));
+
+  // ── Cleanup triggers ───────────────────────────────────────────────────────
+  // Clear on scroll (debounced so a quick scroll doesn't flicker cards)
+  let scrollClearTimer = null;
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollClearTimer);
+    scrollClearTimer = setTimeout(() => clearAllTouchHovers(), 120);
+  }, { passive: true });
+
+  // Clear when media queries change (e.g. device orientation or window resize)
+  const resetAll = () => {
+    primeTouchHoverTargets();
+    clearAllTouchHovers();
+  };
+  touchQuery.addEventListener?.("change", resetAll);
+  mobileWidthQuery.addEventListener?.("change", resetAll);
+  window.addEventListener("resize", resetAll, { passive: true });
 }
 
 function showPage(pageId, pushHistory = true, options = {}) {
@@ -350,6 +578,7 @@ function setLoginRole(role) {
   state.loginRole = role;
   document.getElementById("loginUserTab")?.classList.toggle("active", role === "user");
   document.getElementById("loginAdminTab")?.classList.toggle("active", role === "admin");
+  clearLoginFeedback();
 }
 
 function setSignupRole(role) {
@@ -361,6 +590,20 @@ function setSignupRole(role) {
 function initAuthForms() {
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPass");
+  const signupFirstName = document.getElementById("signupFirstName");
+  const signupLastName = document.getElementById("signupLastName");
+
+  [loginEmail, loginPassword].forEach((field) => {
+    field?.addEventListener("input", clearLoginFeedback);
+  });
+
+  [signupFirstName, signupLastName].forEach((field) => {
+    field?.addEventListener("input", () => {
+      field.value = field.value.replace(/[^A-Za-z\s'-]/g, "");
+    });
+  });
 
   loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -368,7 +611,20 @@ function initAuthForms() {
 
     const submitButton = document.getElementById("loginSubmit");
     await withButtonLoading(submitButton, "Signing In...", 700);
+
+    const credentials = LOGIN_CREDENTIALS[state.loginRole];
+    const enteredEmail = loginEmail?.value.trim().toLowerCase() ?? "";
+    const enteredPassword = loginPassword?.value ?? "";
+
+    if (enteredEmail !== credentials.email || enteredPassword !== credentials.password) {
+      showLoginFeedback("Incorrect email and password.");
+      showToast("Incorrect email and password.", "warning");
+      return;
+    }
+
+    clearLoginFeedback();
     showToast(`Signed in as ${state.loginRole}. Welcome back to Stackly.`, "success");
+    loginForm.reset();
     showPage("home");
   });
 
@@ -428,6 +684,36 @@ function validateForm(form) {
   }
 
   return true;
+}
+
+function showLoginFeedback(message) {
+  const feedback = document.getElementById("loginFeedback");
+  const loginEmailGroup = document.getElementById("loginEmail")?.closest(".form-group");
+  const loginPasswordGroup = document.getElementById("loginPass")?.closest(".form-group");
+
+  if (feedback) {
+    feedback.textContent = message;
+    feedback.hidden = false;
+  }
+
+  [loginEmailGroup, loginPasswordGroup].forEach((group) => {
+    group?.classList.add("has-error");
+  });
+}
+
+function clearLoginFeedback() {
+  const feedback = document.getElementById("loginFeedback");
+  const loginEmailGroup = document.getElementById("loginEmail")?.closest(".form-group");
+  const loginPasswordGroup = document.getElementById("loginPass")?.closest(".form-group");
+
+  if (feedback) {
+    feedback.textContent = "";
+    feedback.hidden = true;
+  }
+
+  [loginEmailGroup, loginPasswordGroup].forEach((group) => {
+    group?.classList.remove("has-error");
+  });
 }
 
 function withButtonLoading(button, loadingLabel, delay = 800) {
